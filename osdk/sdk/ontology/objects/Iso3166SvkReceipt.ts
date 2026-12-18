@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAuthority } from './RegulatoryAuthority.js';
+import type { Iso3166SvkSchemeEntry } from './Iso3166SvkSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CultureFact {
+export namespace Iso3166SvkReceipt {
   export type PropertyKeys =
-    | 'authorityId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factDescription'
-    | 'factId'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly referencedAuthorities: $SingleLinkAccessor<RegulatoryAuthority>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166SvkSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,33 +64,45 @@ export namespace CultureFact {
     /**
      *   property status: active
      *
-     *   display name: 'FactDescription'
-     */
-    readonly factDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CultureFact {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CultureFact, CultureFact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SvkReceipt, Iso3166SvkReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureFact.Props = keyof CultureFact.Props,
-  > = $Osdk.Instance<CultureFact, OPTIONS, K>;
+    K extends keyof Iso3166SvkReceipt.Props = keyof Iso3166SvkReceipt.Props,
+  > = $Osdk.Instance<Iso3166SvkReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureFact.Props = keyof CultureFact.Props,
+    K extends keyof Iso3166SvkReceipt.Props = keyof Iso3166SvkReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CultureFact extends $ObjectTypeDefinition {
+export interface Iso3166SvkReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CultureFact';
-  primaryKeyApiName: 'factId';
+  apiName: 'Iso3166SvkReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CultureFact.ObjectSet;
-    props: CultureFact.Props;
-    linksType: CultureFact.Links;
-    strictProps: CultureFact.StrictProps;
-    requiredProps: 'factId';
-    apiName: 'CultureFact';
-    description: 'A cultural or institutional fact about the Slovak regulatory landscape, modeled after src/culture/facts.cljk.';
-    displayName: 'Kulturný fakt';
+    objectSet: Iso3166SvkReceipt.ObjectSet;
+    props: Iso3166SvkReceipt.Props;
+    linksType: Iso3166SvkReceipt.Links;
+    strictProps: Iso3166SvkReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166SvkReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-SVK.';
+    displayName: 'ISO3166-SVK Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface CultureFact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedAuthorities: $ObjectMetadata.Link<RegulatoryAuthority, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166SvkSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'factId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityId'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,33 +199,45 @@ export interface CultureFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactDescription'
-       */
-      factDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'ReceiptId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface CultureFact extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CultureFact';
+    rid: 'ri.Iso3166SvkReceipt';
     status: 'ACTIVE';
-    titleProperty: 'factId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CultureFact = {
+export const Iso3166SvkReceipt = {
   type: 'object',
-  apiName: 'CultureFact',
+  apiName: 'Iso3166SvkReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'factId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CultureFact',
+    rid: 'ri.Iso3166SvkReceipt',
   },
-} satisfies CultureFact & { internalDoNotUseMetadata: { rid: string } } as CultureFact;
+} satisfies Iso3166SvkReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166SvkReceipt;
