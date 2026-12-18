@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { StatuteProvision } from './StatuteProvision.js';
+import type { Iso3166SvkSchemeEntry } from './Iso3166SvkSchemeEntry.js';
+import type { Iso3166SvkCrosswalkEdge } from './Iso3166SvkCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorCheck {
+export namespace Iso3166SvkConceptNode {
   export type PropertyKeys =
-    | 'checkId'
-    | 'checkName'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'lastEvaluatedAt'
-    | 'phaseId'
-    | 'severity'
-    | 'statutoryBasis'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPhases: $SingleLinkAccessor<MarketEntryPhase>;
-    readonly supportingProvisions: StatuteProvision.ObjectSet;
+    readonly crosswalkEdges: Iso3166SvkCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166SvkSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly checkId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace GovernorCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryBasis'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statutoryBasis: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace GovernorCheck {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorCheck, GovernorCheck.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SvkConceptNode, Iso3166SvkConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorCheck.Props = keyof GovernorCheck.Props,
-  > = $Osdk.Instance<GovernorCheck, OPTIONS, K>;
+    K extends keyof Iso3166SvkConceptNode.Props = keyof Iso3166SvkConceptNode.Props,
+  > = $Osdk.Instance<Iso3166SvkConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorCheck.Props = keyof GovernorCheck.Props,
+    K extends keyof Iso3166SvkConceptNode.Props = keyof Iso3166SvkConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorCheck extends $ObjectTypeDefinition {
+export interface Iso3166SvkConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorCheck';
-  primaryKeyApiName: 'checkId';
+  apiName: 'Iso3166SvkConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorCheck.ObjectSet;
-    props: GovernorCheck.Props;
-    linksType: GovernorCheck.Links;
-    strictProps: GovernorCheck.StrictProps;
-    requiredProps: 'checkId';
-    apiName: 'GovernorCheck';
-    description: 'A governor-level compliance check defined in the blueprint, such as fdi-screening-missing or platform-operator-fused.';
-    displayName: 'Governer check';
+    objectSet: Iso3166SvkConceptNode.ObjectSet;
+    props: Iso3166SvkConceptNode.Props;
+    linksType: Iso3166SvkConceptNode.Links;
+    strictProps: Iso3166SvkConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166SvkConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-SVK Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface GovernorCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPhases: $ObjectMetadata.Link<MarketEntryPhase, false>;
-      supportingProvisions: $ObjectMetadata.Link<StatuteProvision, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166SvkCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166SvkSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalLabel'
        */
-      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckName'
+       *   display name: 'CanonicalTargetId'
        */
-      checkName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface GovernorCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'HierarchyDepth'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ParentConceptCode'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RepositoryAnchorId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryBasis'
+       *   display name: 'SchemeEntryId'
        */
-      statutoryBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface GovernorCheck extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorCheck';
+    rid: 'ri.Iso3166SvkConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'checkId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorCheck = {
+export const Iso3166SvkConceptNode = {
   type: 'object',
-  apiName: 'GovernorCheck',
+  apiName: 'Iso3166SvkConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorCheck',
+    rid: 'ri.Iso3166SvkConceptNode',
   },
-} satisfies GovernorCheck & { internalDoNotUseMetadata: { rid: string } } as GovernorCheck;
+} satisfies Iso3166SvkConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166SvkConceptNode;
